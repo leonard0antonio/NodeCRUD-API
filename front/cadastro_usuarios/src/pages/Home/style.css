@@ -1,0 +1,53 @@
+.container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 100px;
+  min-height: 100vh; /* Garante que o fundo ocupe a tela toda */
+}
+
+h1 {
+  color: #fff;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  /* Removi o align-items: center para os inputs ocuparem a largura total */
+  gap: 20px; 
+  padding: 30px; /* Adicionado para os itens não encostarem na borda */
+  border-radius: 10px;
+  background-color: #2e2d4e;
+  width: 100%; /* Usa o max-width como limite */
+  max-width: 400px;
+  margin-bottom: 20px;
+
+  & button {
+    border-radius: 30px;
+    background-color: #8b8ae1;
+    height: 40px;
+    border: none;
+    font-weight: bold;
+    color: #fff; /* Cor do texto do botão */
+    cursor: pointer;
+    transition: opacity 0.2s; /* Suaviza o efeito de hover */
+  }
+
+  /* CORREÇÃO: Removi o espaço entre 'button' e ':hover' */
+  & button:hover {
+    opacity: 0.8;
+  }
+
+  & input {
+    border: 1px solid #48456c;
+    border-radius: 30px;
+    height: 40px;
+    background-color: #363653;
+    color: #fff;
+    font-size: 16px;
+    padding-left: 10px;
+    outline: none; /* Remove a borda de foco padrão */
+  }
+}
