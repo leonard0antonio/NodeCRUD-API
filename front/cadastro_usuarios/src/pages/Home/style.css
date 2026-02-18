@@ -9,7 +9,7 @@
 h1 {
   color: #fff;
   font-size: 32px;
-  margin-bottom: 20px;
+  text-align: center;
 }
 
 form {
@@ -50,4 +50,40 @@ form {
     padding-left: 10px;
     outline: none; /* Remove a borda de foco padrão */
   }
+}
+
+.user-card {
+  background-color: #2e2d4e;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+  width: 100%; /* Usa o max-width como limite */
+  max-width: 400px;
+  display: flex;
+  justify-content: space-between; /* Alinha o conteúdo à esquerda e os botões à direita */
+  align-items: center; /* Centraliza verticalmente os itens */
+
+  & p {
+    color: #fff;
+    margin: 0; /* Remove a margem padrão dos parágrafos */
+  }
+}
+
+.delete-button {
+  background-color: transparent;
+  border: none;
+  color: #ff4d4d;
+  cursor: pointer;
+  font-size: 18px;
+  gap: 10px;
+  padding: 15px; /* Remove o padding para os ícones ficarem mais próximos */
+
+}
+
+.edit-button {
+  background-color: transparent;
+  border: none;
+  color: #4d79ff;
+  cursor: pointer;
+  font-size: 18px;
 }

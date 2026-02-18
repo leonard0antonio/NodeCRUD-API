@@ -1,11 +1,14 @@
+// Este é o arquivo de configuração do Prisma, onde definimos o modelo de dados para a aplicação. Neste caso, temos um modelo User com campos id, email, name e age. O campo id é gerado automaticamente e mapeado para o campo _id do MongoDB, enquanto o campo email é único para cada usuário.
 generator client {
   provider = "prisma-client-js"
 }
 
+// Configuração do datasource para MongoDB, indicando que o Prisma deve usar o provedor "mongodb" para se conectar ao banco de dados.
 datasource db {
   provider = "mongodb"
 }
 
+// Definição do modelo User, que representa os usuários da aplicação. Cada usuário tem um id único, um email único, um nome e uma idade.
 model User {
   id    String @id @default(auto()) @map("_id") @db.ObjectId
   email String @unique
