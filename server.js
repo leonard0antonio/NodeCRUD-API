@@ -20,16 +20,21 @@ app.get('/usuarios', async (req, res) => {
 
 // Cria um novo usuário
 app.post('/usuarios', async (req, res) => {
-  await prisma.user.create({
-    data: {
-      name: req.body.name,
-      email: req.body.email,
-      age: req.body.age
-    }
-  });
+  try {
+    await prisma.user.create({
+      data: {
+        name: req.body.name,
+        email: req.body.email,
+        age: Number(req.body.age) 
+      }
+    });
 
+    res.status(201).json({ message: "Usuário criado com sucesso" });
 
-  res.status(201).json({ message: "Usuário criado com sucesso" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: error.message });
+  }
 });
 
 // Atualiza um usuário existente
