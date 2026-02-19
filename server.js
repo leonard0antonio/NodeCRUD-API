@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import { PrismaClient } from '@prisma/client';
 
 // Inicializa o Prisma Client
@@ -7,6 +8,8 @@ const prisma = new PrismaClient();
 // Configurações do Express
 const app = express();
 app.use(express.json());
+// Habilita o CORS para permitir requisições do frontend
+app.use(cors());
 
 // Rota para obter todos os usuários
 app.get('/usuarios', async (req, res) => {

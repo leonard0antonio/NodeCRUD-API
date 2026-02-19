@@ -54,36 +54,55 @@ form {
 
 .user-card {
   background-color: #2e2d4e;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 20px;
   margin-bottom: 15px;
-  width: 100%; /* Usa o max-width como limite */
-  max-width: 400px;
-  display: flex;
-  justify-content: space-between; /* Alinha o conteúdo à esquerda e os botões à direita */
-  align-items: center; /* Centraliza verticalmente os itens */
+  width: 100%;
+  max-width: 500px;
 
-  & p {
-    color: #fff;
-    margin: 0; /* Remove a margem padrão dos parágrafos */
-  }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Parte esquerda (dados) */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-info p {
+  color: #fff;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Parte direita (botões) */
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Botões */
+.delete-button,
+.edit-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.2s ease;
 }
 
 .delete-button {
-  background-color: transparent;
-  border: none;
   color: #ff4d4d;
-  cursor: pointer;
-  font-size: 18px;
-  gap: 10px;
-  padding: 15px; /* Remove o padding para os ícones ficarem mais próximos */
-
 }
 
 .edit-button {
-  background-color: transparent;
-  border: none;
   color: #4d79ff;
-  cursor: pointer;
-  font-size: 18px;
+}
+
+.delete-button:hover,
+.edit-button:hover {
+  transform: scale(1.1);
 }

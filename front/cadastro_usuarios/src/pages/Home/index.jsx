@@ -1,23 +1,22 @@
+import { useEffect, useState } from "react";
 import "../Home/style.css";
 import { FaTrash, FaEdit } from "react-icons/fa";
+import api from "../../services/api";
 
 function Home() {
-  const users = [
-    {
-      id: 1,
-      nome: "João",
-      idade: 30,
-      email: "joaosdaemail.com"
-    },
-    {
-      id: 2,
-      nome: "Maria",
-      idade: 25,
-      email: "maria@email.com"
-    }
-  ];
+  const [users, setUsers] = useState([]);
 
-//retorna a interface do cadastro de usuários, com um formulário para adicionar novos usuários e uma lista dos usuários cadastrados, cada um com opções para editar ou excluir.
+  async function getUsers() {
+    const usersFromApi = await api.get("/usuarios");
+
+    setUsers(usersFromApi.data);
+  }
+
+  useEffect(() => {
+    getUsers();
+  }, []);
+
+  //retorna a interface do cadastro de usuários, com um formulário para adicionar novos usuários e uma lista dos usuários cadastrados, cada um com opções para editar ou excluir.
   return (
     <div className="container">
       <form>
@@ -30,18 +29,28 @@ function Home() {
 
       {users.map((user) => (
         <div key={user.id} className="user-card">
-          <p><strong>Nome</strong> {user.nome}</p>
-          <p><strong>Idade</strong> {user.idade}</p>
-          <p><strong>Email</strong> {user.email}</p>
-          <button className="delete-button">
-            <FaTrash />
-          </button>
-          <button className="edit-button">
-            <FaEdit />
-          </button>
+          <div className="user-info">
+            <p>
+              <strong>Nome:</strong> {user.name}
+            </p>
+            <p>
+              <strong>Idade:</strong> {user.age}
+            </p>
+            <p>
+              <strong>Email:</strong> {user.email}
+            </p>
+          </div>
+
+          <div className="actions">
+            <button className="delete-button">
+              <FaTrash />
+            </button>
+            <button className="edit-button">
+              <FaEdit />
+            </button>
+          </div>
         </div>
       ))}
-      
     </div>
   );
 }
