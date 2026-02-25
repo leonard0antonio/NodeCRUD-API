@@ -3,6 +3,7 @@ import "../Home/style.css";
 import { FaTrash, FaEdit } from "react-icons/fa";
 import api from "../../services/api";
 
+// Função principal que define e renderiza a interface do componente Home
 function Home() {
   const [users, setUsers] = useState([]);
 
@@ -16,6 +17,7 @@ function Home() {
     setUsers(usersFromApi.data);
   }
 
+  // Função assíncrona responsável por cadastrar um novo usuário na base de dados
   async function creatUsers() {
     await api.post("/usuarios", {
       name: inputName.current.value,
@@ -26,11 +28,13 @@ function Home() {
     getUsers();
   }
 
+  // Função assíncrona responsável por excluir um usuário do sistema a partir do seu ID
   async function deleteUsers(id) {
     await api.delete(`/usuarios/${id}`);
     getUsers();
   }
 
+  // Função assíncrona responsável por enviar os dados modificados de um usuário para a API
   async function editUsers() {
     await api.put(`/usuarios/${editingUserId}`, {
       name: inputName.current.value,
@@ -49,6 +53,7 @@ function Home() {
 
   const [editingUserId, setEditingUserId] = useState(null);
 
+  // Função responsável por preparar a interface quando o usuário clica no botão de editar
   function startEditing(user) {
     setEditingUserId(user.id);
 
